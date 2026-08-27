@@ -1,0 +1,406 @@
+<!--
+  WATTS ON YOUR BALCONY — landing page
+  4 placeholder affiliate links need real tracking IDs before this goes live
+  (search for "REPLACE_WITH_YOUR" — three in the "Shop the gear" tier cards,
+  plus the same three repeated in the "browse by brand" row).
+  See the affiliate signup guide for exact steps to get each one.
+-->
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watts On Your Balcony — legal solar for renters, right now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16211F;
+    --bg-alt:#1C2B27;
+    --card:#21322D;
+    --card-line: rgba(245,239,228,0.10);
+    --gold:#F4A93C;
+    --gold-ink:#412402;
+    --coral:#E8735C;
+    --coral-ink:#4A1B0C;
+    --cream:#F5EFE4;
+    --sage:#93A99A;
+    --sage-dim: rgba(147,169,154,0.55);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Public Sans', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  a{color:inherit;}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  .wrap-wide{max-width:920px; margin:0 auto; padding:0 24px;}
+  /* header */
+  header{
+    padding:22px 0;
+    border-bottom:1px solid var(--card-line);
+  }
+  header .wrap-wide{display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:19px; display:flex; align-items:center; gap:8px;}
+  .logo-mark{width:9px; height:9px; border-radius:50%; background:var(--gold); display:inline-block;}
+  nav a{font-size:14px; color:var(--sage); text-decoration:none; margin-left:28px;}
+  nav a:hover{color:var(--cream);}
+  /* hero */
+  .hero{padding:72px 0 40px;}
+  .hero h1{
+    font-size:40px;
+    line-height:1.14;
+    color:var(--cream);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero p.sub{
+    font-size:17px;
+    color:var(--sage);
+    max-width:520px;
+    margin:20px 0 30px;
+  }
+  /* sun arc */
+  .arc-wrap{margin:44px 0 8px;}
+  .arc-caption{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--sage-dim);
+    margin-top:8px;
+  }
+  .arc-window-label{
+    text-align:center; font-size:13px; color:var(--gold); margin-top:2px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  /* email form */
+  .capture{
+    display:flex; gap:10px; max-width:440px; margin-top:8px; flex-wrap:wrap;
+  }
+  .capture input[type=email]{
+    flex:1; min-width:200px;
+    background:var(--bg-alt);
+    border:1px solid var(--card-line);
+    color:var(--cream);
+    padding:13px 16px;
+    border-radius:8px;
+    font-size:15px;
+    font-family:'Public Sans', sans-serif;
+  }
+  .capture input[type=email]::placeholder{color:var(--sage-dim);}
+  .capture input[type=email]:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  .btn{
+    background:var(--gold);
+    color:var(--gold-ink);
+    border:none;
+    padding:13px 22px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    font-family:'Public Sans', sans-serif;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn:hover{filter:brightness(1.06);}
+  .btn:focus-visible{outline:2px solid var(--cream); outline-offset:2px;}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--card-line);
+    color:var(--cream);
+  }
+  .form-note{font-size:12.5px; color:var(--sage-dim); margin-top:10px;}
+  .form-success{
+    display:none;
+    font-size:14px; color:var(--gold);
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  /* legal status */
+  section{padding:56px 0;}
+  .section-line{border-top:1px solid var(--card-line);}
+  .status-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px;}
+  .status-card{
+    background:var(--bg-alt);
+    border:1px solid var(--card-line);
+    border-radius:12px;
+    padding:20px;
+  }
+  .status-card.legal{border-color: rgba(244,169,60,0.35);}
+  .status-card.not-legal{border-color: rgba(232,115,92,0.3);}
+  .status-pill{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:20px;
+    margin-bottom:12px;
+  }
+  .status-card.legal .status-pill{background:var(--gold); color:var(--gold-ink);}
+  .status-card.not-legal .status-pill{background:var(--coral); color:var(--coral-ink);}
+  .status-card h3{font-size:16px; margin-bottom:8px;}
+  .status-card p{font-size:14px; color:var(--sage); margin:0;}
+  /* tiers */
+  .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px;}
+  .tier{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:12px;
+    padding:22px 18px;
+  }
+  .tier .eyebrow{display:block; margin-bottom:10px;}
+  .tier h3{font-size:17px; margin-bottom:8px;}
+  .tier p{font-size:13.5px; color:var(--sage); margin:0 0 14px;}
+  .tier ul{list-style:none; padding:0; margin:0 0 16px; font-size:13px; color:var(--cream);}
+  .tier li{padding:4px 0; border-top:1px solid var(--card-line);}
+  .tier li:first-child{border-top:none;}
+  .tier .price{font-family:'Bricolage Grotesque', sans-serif; font-size:22px; font-weight:600; color:var(--gold);}
+  .tier .shop-btn{
+    display:block; text-align:center; text-decoration:none;
+    background:var(--gold); color:var(--gold-ink);
+    padding:11px 14px; border-radius:8px;
+    font-weight:600; font-size:14px;
+    margin-top:4px;
+  }
+  .tier .shop-btn:hover{filter:brightness(1.06);}
+  .tier .shop-via{
+    display:block; text-align:center; font-size:11.5px; color:var(--sage-dim);
+    font-family:'IBM Plex Mono', monospace; margin-top:8px;
+  }
+  .affiliate-note{
+    font-size:12.5px; color:var(--sage-dim); margin-top:20px; max-width:600px;
+  }
+  .brand-row{
+    display:flex; gap:18px; flex-wrap:wrap; margin-top:18px;
+  }
+  .brand-row a{
+    font-size:13.5px; color:var(--cream); text-decoration:none;
+    border-bottom:1px solid var(--card-line); padding-bottom:2px;
+  }
+  .brand-row a:hover{border-color:var(--gold); color:var(--gold);}
+  /* faq */
+  .faq-item{border-top:1px solid var(--card-line); padding:18px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--card-line);}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center;
+    cursor:pointer; font-weight:500; font-size:15.5px; color:var(--cream);
+  }
+  .faq-q .chev{color:var(--gold); font-family:'IBM Plex Mono', monospace; transition:transform 0.18s ease;}
+  .faq-item.open .chev{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height 0.22s ease;
+    font-size:14.5px; color:var(--sage);
+  }
+  .faq-a p{margin:12px 0 0;}
+  footer{padding:44px 0 60px; border-top:1px solid var(--card-line);}
+  footer .wrap-wide{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;}
+  footer .foot-note{font-size:13px; color:var(--sage-dim); max-width:420px;}
+  footer .foot-note strong{color:var(--sage);}
+  @media (max-width: 680px){
+    .hero h1{font-size:30px;}
+    .status-grid, .tiers{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap-wide">
+    <div class="logo"><span class="logo-mark"></span>Watts On Your Balcony</div>
+    <nav>
+      <a href="#legal">What's legal</a>
+      <a href="#tiers">Shop gear</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">For renters in Australia</p>
+    <h1>Can't get rooftop solar because you rent?<br>Here's what's <em>actually legal</em> right now.</h1>
+    <p class="sub">Germany and the UK let renters plug solar straight into a wall socket. Australia isn't there yet — but there's a fully legal way to run panels on your balcony today, no landlord approval, no electrician.</p>
+    <div class="arc-wrap">
+      <svg viewBox="0 0 700 140" width="100%" height="140" role="img" aria-label="Diagram of a sun arc across the day, highlighting the midday window when a balcony panel produces the most power and grid electricity is cheapest">
+        <path d="M 30 120 A 320 320 0 0 1 670 120" fill="none" stroke="#3A4C46" stroke-width="1.5"/>
+        <path d="M 245 43.5 A 320 320 0 0 1 455 43.5" fill="none" stroke="#F4A93C" stroke-width="3"/>
+        <circle cx="350" cy="24" r="9" fill="#F4A93C"/>
+        <line x1="30" y1="120" x2="670" y2="120" stroke="#3A4C46" stroke-width="1"/>
+        <circle cx="30" cy="120" r="3" fill="#5F6E5A"/>
+        <circle cx="670" cy="120" r="3" fill="#5F6E5A"/>
+      </svg>
+      <div class="arc-caption">
+        <span>6am · sunrise</span>
+        <span>6pm · sunset</span>
+      </div>
+      <div class="arc-window-label">10am–3pm — your panel's best hours, and usually the cheapest grid power too</div>
+    </div>
+    <form class="capture" id="waitlist-form">
+      <input type="email" id="email-input" name="email" placeholder="you@email.com" required aria-label="Email address">
+      <button type="submit" class="btn">Get the free guide</button>
+    </form>
+    <p class="form-note">Sizing guide for renters + notified the moment plug-in solar becomes legal in Australia.</p>
+    <p class="form-success" id="form-success">You're on the list — check your inbox shortly.</p>
+  </div>
+</section>
+<section id="legal" class="section-line">
+  <div class="wrap">
+    <p class="eyebrow">Where things stand</p>
+    <h2 style="font-size:24px; margin-top:10px;">Two different things get lumped together. Only one is legal here.</h2>
+    <div class="status-grid">
+      <div class="status-card legal">
+        <span class="status-pill">Legal today</span>
+        <h3>Panel + portable power station</h3>
+        <p>A standalone battery charged by its own panel. Nothing wired into your home's circuit, so none of the grid-connection rules apply. No landlord sign-off needed.</p>
+      </div>
+      <div class="status-card not-legal">
+        <span class="status-pill">Not yet legal</span>
+        <h3>Plug-in inverter into a wall socket</h3>
+        <p>The German-style kit that feeds power back through your power point. Blocked by AS/NZS 4777 grid-connection standards — no certified product exists in Australia yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="tiers" class="section-line">
+  <div class="wrap">
+    <p class="eyebrow">Shop the gear</p>
+    <h2 style="font-size:24px; margin-top:10px;">Sized for what you actually need to run — and where to buy it.</h2>
+    <div class="tiers">
+      <div class="tier">
+        <span class="eyebrow">Tier 1</span>
+        <h3>Keep devices topped up</h3>
+        <p>Phone, laptop, small lamp charging through the day.</p>
+        <ul>
+          <li>~200W panel</li>
+          <li>~500Wh battery</li>
+          <li>Charges in one sunny afternoon</li>
+        </ul>
+        <div class="price">from $450</div>
+        <!-- TODO(Phil): swap in your real Jackery affiliate tracking link once approved -->
+        <a class="shop-btn" href="https://www.jackery.com/?ref=REPLACE_WITH_YOUR_JACKERY_AFFILIATE_ID" target="_blank" rel="sponsored noopener">Shop small setups →</a>
+        <span class="shop-via">via Jackery</span>
+      </div>
+      <div class="tier">
+        <span class="eyebrow">Tier 2</span>
+        <h3>Everyday balcony living</h3>
+        <p>Fan, lighting, TV, router — the daily basics.</p>
+        <ul>
+          <li>~400W panel</li>
+          <li>~1kWh battery</li>
+          <li>Runs most evenings off midday sun</li>
+        </ul>
+        <div class="price">from $900</div>
+        <!-- TODO(Phil): swap in your real EcoFlow affiliate tracking link once approved -->
+        <a class="shop-btn" href="https://au.ecoflow.com/?ref=REPLACE_WITH_YOUR_ECOFLOW_AFFILIATE_ID" target="_blank" rel="sponsored noopener">Shop mid setups →</a>
+        <span class="shop-via">via EcoFlow</span>
+      </div>
+      <div class="tier">
+        <span class="eyebrow">Tier 3</span>
+        <h3>Small fridge or more</h3>
+        <p>A bar fridge, CPAP, or a few appliances at once.</p>
+        <ul>
+          <li>~800W panel</li>
+          <li>~2kWh battery</li>
+          <li>Noticeable dent in your power bill</li>
+        </ul>
+        <div class="price">from $1,600</div>
+        <!-- TODO(Phil): swap in your real BLUETTI affiliate tracking link once approved -->
+        <a class="shop-btn" href="https://www.bluettipower.com.au/?ref=REPLACE_WITH_YOUR_BLUETTI_AFFILIATE_ID" target="_blank" rel="sponsored noopener">Shop large setups →</a>
+        <span class="shop-via">via BLUETTI</span>
+      </div>
+    </div>
+    <div class="brand-row">
+      <span class="eyebrow" style="align-self:center;">Or browse by brand:</span>
+      <!-- TODO(Phil): same three placeholder links as above — replace all four once you have tracking IDs -->
+      <a href="https://www.jackery.com/?ref=REPLACE_WITH_YOUR_JACKERY_AFFILIATE_ID" target="_blank" rel="sponsored noopener">Jackery</a>
+      <a href="https://au.ecoflow.com/?ref=REPLACE_WITH_YOUR_ECOFLOW_AFFILIATE_ID" target="_blank" rel="sponsored noopener">EcoFlow</a>
+      <a href="https://www.bluettipower.com.au/?ref=REPLACE_WITH_YOUR_BLUETTI_AFFILIATE_ID" target="_blank" rel="sponsored noopener">BLUETTI</a>
+    </div>
+    <p class="affiliate-note">Some links on this page are affiliate links. If you buy through them we may earn a commission — at no extra cost to you. Prices shown are indicative only; check the retailer's site for current pricing.</p>
+  </div>
+</section>
+<section id="faq" class="section-line">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 style="font-size:24px; margin-top:10px; margin-bottom:6px;">Common questions</h2>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span>Do I need my landlord's permission?</span><span class="chev">+</span></div>
+      <div class="faq-a"><p>No. A portable panel and power station aren't fixed to the building and don't touch your home's wiring, so it sits outside typical lease restrictions on modifications.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span>Will this cut my electricity bill?</span><span class="chev">+</span></div>
+      <div class="faq-a"><p>It offsets what you'd otherwise draw from the grid for whatever's plugged into the battery — modest for Tier 1, more noticeable at Tier 3. It won't power your whole home.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span>What happens when plug-in solar becomes legal?</span><span class="chev">+</span></div>
+      <div class="faq-a"><p>Your panel and battery keep working exactly as they do now. If you want to upgrade to a certified grid-connected setup later, we'll let the waitlist know first.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span>Can I take it with me when I move?</span><span class="chev">+</span></div>
+      <div class="faq-a"><p>Yes — that's the point. Nothing is installed into the property, so it packs up and moves with you.</p></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap-wide">
+    <div class="logo"><span class="logo-mark"></span>Watts On Your Balcony</div>
+    <p class="foot-note"><strong>Not legal advice.</strong> Reflects the regulatory status of grid-connected plug-in solar in Australia as understood at time of writing — rules are actively under review and may change. <strong>Affiliate disclosure:</strong> Watts On Your Balcony participates in affiliate programs with Jackery, EcoFlow and BLUETTI. We may earn a commission on purchases made through links on this site, at no extra cost to you.</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var q = item.querySelector('.faq-q');
+  var a = item.querySelector('.faq-a');
+  function toggle(){
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(other){
+      other.classList.remove('open');
+      other.querySelector('.faq-a').style.maxHeight = null;
+      other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 20 + 'px';
+      q.setAttribute('aria-expanded', 'true');
+    }
+  }
+  q.addEventListener('click', toggle);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
+var form = document.getElementById('waitlist-form');
+var success = document.getElementById('form-success');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('email-input').value.trim();
+  if(!email){ return; }
+  form.style.display = 'none';
+  success.style.display = 'block';
+});
+</script>
+</body>
+</html>
