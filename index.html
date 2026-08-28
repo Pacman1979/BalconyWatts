@@ -13,7 +13,7 @@
 <title>Watts On Your Balcony — legal solar for renters, right now</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#170F0A;
@@ -51,8 +51,26 @@
     text-transform:uppercase;
     color:var(--gold);
   }
+  .eyebrow strong{
+    font-weight:700;
+    color:var(--cream);
+  }
+  .eyebrow-accent{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.1em;
+  }
+  .eyebrow-accent::before{
+    content:"";
+    display:inline-block;
+    width:6px; height:6px;
+    background:var(--gold);
+    border-radius:1px;
+    margin-right:9px;
+    vertical-align:middle;
+  }
   a{color:inherit;}
-  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
   .wrap-wide{max-width:920px; margin:0 auto; padding:0 24px;}
   /* header */
   header{
@@ -75,18 +93,20 @@
     font-style:normal;
     color:var(--gold);
   }
-  .hero h1 .rent-pop{
+  .hero h1 .line2{
     display:block;
-    text-align:center;
-    color:var(--gold);
-    font-size:1.2em;
-    margin:6px 0;
+    margin-top:0.25em;
   }
   .hero p.sub{
     font-size:17px;
     color:var(--sage);
-    max-width:520px;
+    max-width:600px;
     margin:20px 0 30px;
+  }
+  .hero p.sub em{
+    font-style:normal;
+    font-weight:600;
+    color:var(--gold);
   }
   /* sun arc */
   .arc-wrap{margin:44px 0 8px;}
@@ -168,6 +188,22 @@
   .status-card.not-legal .status-pill{background:var(--coral); color:var(--coral-ink);}
   .status-card h3{font-size:16px; margin-bottom:8px;}
   .status-card p{font-size:14px; color:var(--sage); margin:0;}
+  /* overseas / video + reading */
+  .video-embed{
+    position:relative; width:100%; max-width:640px; aspect-ratio:16/9;
+    border-radius:12px; overflow:hidden; margin-top:24px;
+    background:var(--bg-alt); border:1px solid var(--card-line);
+  }
+  .video-embed iframe{width:100%; height:100%; border:0; display:block;}
+  .further-reading{
+    list-style:none; padding:0; margin:14px 0 0;
+    display:flex; flex-direction:column; gap:8px; max-width:640px;
+  }
+  .further-reading a{
+    font-size:13.5px; color:var(--cream); text-decoration:none;
+    border-bottom:1px solid var(--card-line); padding-bottom:2px; display:inline-block;
+  }
+  .further-reading a:hover{color:var(--gold); border-color:var(--gold);}
   /* tiers */
   .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px;}
   .tier{
@@ -219,7 +255,7 @@
     max-height:0; overflow:hidden; transition:max-height 0.22s ease;
     font-size:14.5px; color:var(--sage);
   }
-  .faq-a p{margin:12px 0 0;}
+  .faq-a p{margin:12px 0 0; max-width:640px;}
   footer{padding:44px 0 60px; border-top:1px solid var(--card-line);}
   footer .wrap-wide{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;}
   footer .foot-note{font-size:13px; color:var(--sage-dim); max-width:420px;}
@@ -237,6 +273,7 @@
     <div class="logo"><span class="logo-mark"></span>Watts On Your Balcony</div>
     <nav>
       <a href="#legal">What's legal</a>
+      <a href="#overseas">Overseas</a>
       <a href="#tiers">Shop gear</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -244,9 +281,9 @@
 </header>
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">For renters in Australia</p>
-    <h1>Can't get rooftop solar because you<span class="rent-pop">rent?</span>Here's what's <em>actually legal</em> right now.</h1>
-    <p class="sub">Germany and the UK let renters plug solar straight into a wall socket. Australia isn't there yet — but there's a fully legal way to run panels on your balcony today, no landlord approval, no electrician.</p>
+    <p class="eyebrow">For <strong>renters</strong> in Australia</p>
+    <h1>Can't get rooftop solar because you rent?<span class="line2">Here's what's <em>actually legal</em> right now.</span></h1>
+    <p class="sub">Germany and the UK let renters <em>plug solar straight into a wall socket</em>. Australia isn't there yet — but there's a fully legal way to run panels on your balcony today, no landlord approval, no electrician.</p>
     <div class="arc-wrap">
       <svg viewBox="0 0 700 200" width="100%" height="180" role="img" aria-label="Illustration of a glowing sun arcing over a balcony railing, with the 10am to 3pm midday window highlighted as the best charging hours">
         <defs>
@@ -315,7 +352,7 @@
 </section>
 <section id="legal" class="section-line">
   <div class="wrap">
-    <p class="eyebrow">Where things stand</p>
+    <p class="eyebrow eyebrow-accent">Where things stand</p>
     <h2 style="font-size:24px; margin-top:10px;">Two different things get lumped together. Only one is legal here.</h2>
     <div class="status-grid">
       <div class="status-card legal">
@@ -331,9 +368,26 @@
     </div>
   </div>
 </section>
+<section id="overseas" class="section-line">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-accent">Already happening overseas</p>
+    <h2 style="font-size:24px; margin-top:10px;">What plug-in solar looks like in Germany and the UK.</h2>
+    <p style="color:var(--sage); font-size:15px; max-width:600px; margin-top:14px;">Germany calls it a Balkonkraftwerk — over a million households now run one. The UK only just caught up: as of August 2026, self-installed plug-in kits are fully legal there too. Neither is legal in Australia yet (see above) — but this is the direction things are heading.</p>
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/TlIU5iOpsvo" title="With Balkonkraftwerk, Germany's Renters Have Access to Solar Electricity" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <p class="eyebrow" style="margin-top:26px;">Further reading</p>
+    <ul class="further-reading">
+      <li><a href="https://www.ukem.co.uk/solar-battery-storage/news/plug-in-solar-legalised-uk/" target="_blank" rel="noopener">UK plug-in solar made fully legal, August 2026 — UKEM Group</a></li>
+      <li><a href="https://grist.org/buildings/how-germany-outfitted-half-a-million-balconies-with-solar-panels/" target="_blank" rel="noopener">How Germany outfitted half a million balconies with solar panels — Grist</a></li>
+      <li><a href="https://cleantechnica.com/2024/12/21/germany-embraces-balkonkraftwerke-balcony-solar-for-apartments/" target="_blank" rel="noopener">Germany embraces Balkonkraftwerke — CleanTechnica</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/Category:Solar_panels_on_balconies" target="_blank" rel="noopener">Photos: solar panels on balconies — Wikimedia Commons</a></li>
+    </ul>
+  </div>
+</section>
 <section id="tiers" class="section-line">
   <div class="wrap">
-    <p class="eyebrow">Shop the gear</p>
+    <p class="eyebrow eyebrow-accent">Shop the gear</p>
     <h2 style="font-size:24px; margin-top:10px;">Sized for what you actually need to run — and where to buy it.</h2>
     <div class="tiers">
       <div class="tier">
