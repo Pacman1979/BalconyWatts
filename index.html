@@ -155,13 +155,24 @@
     border:1px solid var(--card-line);
     color:var(--cream);
   }
-  .form-note{font-size:12.5px; color:var(--sage-dim); margin-top:10px;}
+  .form-lead{
+    font-size:15.5px; color:var(--cream); font-weight:500;
+    max-width:520px; margin:22px 0 12px;
+  }
+  .form-lead em{font-style:normal; color:var(--gold);}
+  .form-note{font-size:12px; color:var(--sage-dim); margin-top:10px;}
   .form-success{
     display:none;
     font-size:14px; color:var(--gold);
     margin-top:10px;
     font-family:'IBM Plex Mono', monospace;
   }
+  .form-error{
+    display:none;
+    font-size:13px; color:var(--coral);
+    margin-top:10px;
+  }
+  .btn:disabled{opacity:0.7; cursor:default;}
   /* legal status */
   section{padding:56px 0;}
   .section-line{border-top:1px solid var(--card-line);}
@@ -342,12 +353,14 @@
       </div>
       <div class="arc-window-label">10am–3pm — your panel's best hours, and usually the cheapest grid power too</div>
     </div>
+    <p class="form-lead">Get notified the <em>moment</em> plug-in solar becomes legal in Australia — plus the occasional legal way to go solar as a renter, right now.</p>
     <form class="capture" id="waitlist-form">
       <input type="email" id="email-input" name="email" placeholder="you@email.com" required aria-label="Email address">
-      <button type="submit" class="btn">Get the free guide</button>
+      <button type="submit" class="btn">Notify me</button>
     </form>
-    <p class="form-note">Sizing guide for renters + notified the moment plug-in solar becomes legal in Australia.</p>
-    <p class="form-success" id="form-success">You're on the list — check your inbox shortly.</p>
+    <p class="form-note">No spam — unsubscribe anytime.</p>
+    <p class="form-success" id="form-success">You're on the list — we'll email you the moment things change.</p>
+    <p class="form-error" id="form-error">Something went wrong — mind trying again in a moment?</p>
   </div>
 </section>
 <section id="legal" class="section-line">
@@ -498,12 +511,39 @@ document.querySelectorAll('.faq-item').forEach(function(item){
 });
 var form = document.getElementById('waitlist-form');
 var success = document.getElementById('form-success');
+var errorMsg = document.getElementById('form-error');
+var emailInput = document.getElementById('email-input');
+var submitBtn = form.querySelector('button[type="submit"]');
+
+// Posts to this same site's own /subscribe endpoint — a Cloudflare Pages
+// Function (see functions/subscribe.js) backed by a D1 database. No API keys
+// needed here since it's a same-origin request handled by your own site.
+
 form.addEventListener('submit', function(e){
   e.preventDefault();
-  var email = document.getElementById('email-input').value.trim();
+  var email = emailInput.value.trim();
   if(!email){ return; }
-  form.style.display = 'none';
-  success.style.display = 'block';
+
+  errorMsg.style.display = 'none';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Adding you…';
+
+  fetch('/subscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email })
+  })
+    .then(function(res){ return res.ok ? res.json() : Promise.reject(res); })
+    .then(function(data){
+      if(!data || !data.ok){ return Promise.reject(data); }
+      form.style.display = 'none';
+      success.style.display = 'block';
+    })
+    .catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Notify me';
+      errorMsg.style.display = 'block';
+    });
 });
 </script>
 </body>

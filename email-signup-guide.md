@@ -1,50 +1,42 @@
 # Getting the email signup working on Cloudflare — Watts On Your Balcony
 
-You said no to Kit and that you've used Cloudflare for email things before, so this version keeps everything inside Cloudflare: the form now posts to a small serverless function that lives on your own site (a **Cloudflare Pages Function**), which writes each signup straight into a **D1** database — Cloudflare's own SQL database product. No third-party service, no API keys sitting in your site's code, nothing to sign up for outside Cloudflare.
+Switched this from D1 to **Workers KV** — you asked about it directly, and given the D1/schema step was causing confusion, KV is genuinely the simpler fit here: no SQL, no schema step at all, and you can browse signups straight in the dashboard without writing anything.
+
+## What changed from the last version
+
+- No more `schema.sql` — KV doesn't need a table created ahead of time, so that whole step is gone.
+- `subscribe.js` now writes to a KV namespace instead of a D1 database. Each signup is stored as one key (the email address) with the signup time as its value — signing up twice with the same email just overwrites the same entry, so there's no duplicate-handling to think about.
 
 ## What's in this delivery
 
-- `watts-on-your-balcony.html` — the site, updated to post to `/subscribe` (same-origin, no keys needed)
-- `functions/subscribe.js` — the Pages Function that receives the signup and writes it to D1
-- `schema.sql` — the one-time SQL that creates the table
+- `watts-on-your-balcony.html` — the site (also has the "what am I signing up for" line made more prominent, sitting above the form now instead of buried in small text below it)
+- `functions/subscribe.js` — the Pages Function that receives the signup and writes it to KV
 
 ## Setup steps
 
 **1. Add the function file to your repo.**
-In your `BalconyWatts` repo, create a folder named `functions` in the repo root (same level as your HTML file), and put `subscribe.js` inside it, so the path is `functions/subscribe.js`. Cloudflare Pages automatically turns any file under `functions/` into a live endpoint — this one becomes `/subscribe` because it's named `subscribe.js`.
+In your `BalconyWatts` repo, create a folder named `functions` in the repo root (same level as your HTML file), and put `subscribe.js` inside it, so the path is `functions/subscribe.js`. Cloudflare Pages turns any file under `functions/` into a live endpoint automatically — this one becomes `/subscribe`.
 
-**2. Create the D1 database.**
-In the Cloudflare dashboard: go to **D1 SQL Database** (in the left sidebar) → **Create Database**. Name it something like `balcony-watts-db` → **Create**.
+**2. Create the KV namespace.**
+In the Cloudflare dashboard: go to **Workers KV** (left sidebar) → **Create instance** → name it something like `balcony-watts-subscribers` → **Create**. That's the entire setup for the storage side — no table, no schema.
 
-**3. Create the table.**
-Open the new database → **Console** tab → paste in the contents of `schema.sql` → **Execute**. This creates a `subscribers` table with `email` and `created_at` columns.
+**3. Bind it to your Pages project.**
+Go to **Workers & Pages** → select your `BalconyWatts` Pages project → **Settings** → **Bindings** → **Add** → **KV namespace binding**. For **Variable name**, type exactly `SUBSCRIBERS` (capitals — the function code expects this exact name). Under **KV namespace**, pick the one you just created. Save.
 
-**4. Bind the database to your Pages project.**
-Go to **Workers & Pages** → select your `BalconyWatts` Pages project → **Settings** → **Bindings** → **Add** → **D1 database binding**. For **Variable name**, type exactly `DB` (capital letters — the function code expects this exact name). Under **D1 database**, pick the database you just created. Save.
+**4. Redeploy.**
+Bindings only take effect on the next deployment. Commit and push to trigger a fresh build, or hit "Retry deployment" on the latest deployment in the Pages dashboard if you've got nothing else to push.
 
-**5. Redeploy.**
-Bindings only take effect on the next deployment, so commit and push (`git add . && git commit -m "add subscribe function" && git push`) to trigger a fresh Cloudflare Pages build. If you don't have any other changes to push, you can also just hit "Retry deployment" on the latest deployment in the Pages dashboard.
+**5. Test it.**
+Visit your live site, enter your own email, submit. Then check it landed: **Workers KV** → your namespace → **KV Pairs** tab. You'll see your email listed as a key, with the signup timestamp as its value — viewable directly, no code or queries needed.
 
-**6. Test it.**
-Visit your live site, enter your own email, submit. Then check it landed: back in the D1 database's **Console** tab, run:
-```sql
-SELECT * FROM subscribers;
-```
-You should see your email with a timestamp.
+## Sending to the list later
 
-## What this does and doesn't give you
+Same situation as before: KV stores the list, but doesn't send email itself. When you're ready to email everyone — e.g. the moment the law changes — the **KV Pairs** tab lets you see and copy every email address directly, which you can paste into whatever you send from at that point (even a plain BCC works for a modest list). Or I can help wire up sending straight from Cloudflare via a Worker + [Resend](https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/) when you're actually ready to send — no need to build that now.
 
-This gives you full ownership of the list — every email lives in your own Cloudflare account, nothing shared with a third party. What it **doesn't** give you is a way to actually send a bulk email to everyone on that list — D1 is just storage, not a mail sender. Cloudflare doesn't have its own bulk/marketing email product.
-
-When you're ready to send the "it's legal now!" announcement (or anything else) to the whole list, you've got two straightforward options:
-
-- **Export and use any sending tool for that one send.** Run `SELECT email FROM subscribers;` in the D1 console, copy the list, and paste it into whatever you want to send from at that point — even a plain email client's BCC field works fine for a modest list size.
-- **Send from Cloudflare itself**, using a Worker with [Resend](https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/) (Cloudflare's own documented approach for sending email from Workers, free tier available) — a bit more setup, but keeps sending inside your Cloudflare account too. Happy to build this out when you're actually ready to send, rather than now.
-
-Either way, Australia's Spam Act 2003 requires any commercial email you send to include a working unsubscribe link and clear sender identification — worth keeping in mind whichever way you end up sending.
+Australia's Spam Act 2003 still applies whichever way you send: include a working unsubscribe link and clear sender identification in anything you send to this list.
 
 ---
 Sources:
-- [Cloudflare D1 — Get started](https://developers.cloudflare.com/d1/get-started/)
+- [Cloudflare Workers KV — Get started](https://developers.cloudflare.com/kv/get-started/)
 - [Cloudflare Pages Functions — Bindings](https://developers.cloudflare.com/pages/functions/bindings/)
 - [Cloudflare Workers — Send emails with Resend](https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/)

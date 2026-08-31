@@ -1,6 +1,6 @@
 // Cloudflare Pages Function — handles POST /subscribe from the waitlist form.
-// Requires a D1 database bound to this Pages project with the variable name "DB"
-// (Pages project → Settings → Bindings → Add → D1 database binding).
+// Requires a KV namespace bound to this Pages project with the variable name
+// "SUBSCRIBERS" (Pages project → Settings → Bindings → Add → KV namespace binding).
 // See email-signup-guide.md for the exact setup steps.
 
 export async function onRequestPost(context) {
@@ -19,22 +19,17 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: 'Invalid email address' }, 400);
   }
 
-  if (!env.DB) {
-    // The D1 binding hasn't been set up yet on this Pages project.
+  if (!env.SUBSCRIBERS) {
+    // The KV binding hasn't been set up yet on this Pages project.
     return json({ ok: false, error: 'Subscriber storage is not configured yet' }, 500);
   }
 
   try {
-    await env.DB.prepare(
-      'INSERT INTO subscribers (email, created_at) VALUES (?, ?)'
-    ).bind(email, new Date().toISOString()).run();
+    // Using the email itself as the key means signing up twice just
+    // overwrites the same entry — no duplicate-handling logic needed.
+    await env.SUBSCRIBERS.put(email, new Date().toISOString());
   } catch (err) {
-    // A UNIQUE constraint violation just means they're already subscribed —
-    // treat that as a success rather than an error.
-    const message = String((err && err.message) || '').toLowerCase();
-    if (!message.includes('unique')) {
-      return json({ ok: false, error: 'Could not save your email — please try again' }, 500);
-    }
+    return json({ ok: false, error: 'Could not save your email — please try again' }, 500);
   }
 
   return json({ ok: true }, 200);
